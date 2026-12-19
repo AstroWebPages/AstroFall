@@ -1,0 +1,15 @@
+[package]
+name = "astrofall-core"
+description = "Windows companion state and presentation primitives for AstroFall"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "astrofall_core"
+path = "src/lib.rs"
+
+[dependencies]
+freefall-protocol.workspace = true
