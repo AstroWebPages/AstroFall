@@ -128,7 +128,7 @@ mod app {
             child(
                 hwnd,
                 w!("STATIC"),
-                w!("Sin conexión a Freefall"),
+                w!("Integración con Freefall: en desarrollo"),
                 WINDOW_STYLE(0),
                 11,
                 [20, 72, 340, 24],
@@ -136,7 +136,7 @@ mod app {
             child(
                 hwnd,
                 w!("STATIC"),
-                w!("Este prototipo no captura la pantalla ni controla el equipo."),
+                w!("No está conectado a VS Code ni a MCP."),
                 WINDOW_STYLE(0),
                 12,
                 [20, 102, 340, 24],
@@ -144,10 +144,18 @@ mod app {
             child(
                 hwnd,
                 w!("STATIC"),
-                w!("Pausa y Detener se habilitarán con una sesión y consentimiento."),
+                w!("No captura pantalla ni controla el equipo."),
                 WINDOW_STYLE(0),
                 13,
                 [20, 128, 340, 24],
+            )?;
+            child(
+                hwnd,
+                w!("STATIC"),
+                w!("Pausa/Detener requieren sesión y consentimiento."),
+                WINDOW_STYLE(0),
+                14,
+                [20, 152, 340, 24],
             )?;
             child(
                 hwnd,
@@ -155,7 +163,7 @@ mod app {
                 w!("Pausar"),
                 WS_DISABLED | WS_TABSTOP | WINDOW_STYLE(BS_PUSHBUTTON as u32),
                 PAUSE_ID,
-                [20, 166, 120, 32],
+                [20, 184, 120, 32],
             )?;
             child(
                 hwnd,
@@ -163,7 +171,7 @@ mod app {
                 w!("Detener"),
                 WS_DISABLED | WS_TABSTOP | WINDOW_STYLE(BS_PUSHBUTTON as u32),
                 STOP_ID,
-                [154, 166, 120, 32],
+                [154, 184, 120, 32],
             )?;
 
             let _ = ShowWindow(hwnd, SW_SHOW);

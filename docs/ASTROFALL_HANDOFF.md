@@ -53,7 +53,9 @@ VS Code as the reasoning agent rather than Freefall's separate planner.
    intentionally disconnected prototype: no screen/mic capture or input;
    Pause and Stop remain disabled until a consented session bridge exists.
    The binary compiles on Windows; it uses only the Idle color and has no live
-   event connection yet.
+   event connection yet. Its status copy explicitly labels the MCP integration
+   as in development so the disconnected state is not mistaken for a setup
+   failure.
 
 ### Verification already run
 
@@ -87,6 +89,12 @@ VS Code as the reasoning agent rather than Freefall's separate planner.
 - `freefall-protocol` already defines label, confirmation, error, audio/text,
   task, and session events. `freefall-client-core::Session::pump` currently
   discards binary voice input; do not assume voice is implemented.
+- `src/freefall/mcp/__init__.py` exposes the MCP server over stdio. Its
+  `Bridge.call` forwards to a running Freefall control endpoint when present,
+  otherwise it creates a Python `Session` in the MCP process. The Rust GUI does
+  not currently own either path. To show actual Copilot/MCP activity, add an
+  explicit local IPC/status bridge; do not connect the GUI directly to a
+  separate planner brain, which would violate the Copilot-agent requirement.
 - The macOS app includes SwiftUI/AppKit/ScreenCaptureKit-specific UI and
   capture. Rust Anything 5.1.1 analyzed 56 Swift source files, 45 UI files,
   and 91 tests: it found no directly bridgeable Swift units and marked
@@ -98,9 +106,9 @@ VS Code as the reasoning agent rather than Freefall's separate planner.
 1. **Visually verify the Windows companion binary.** Check the native controls
    and accessibility names; decide on a safe overlay interaction model
    without enabling click-through or topmost behavior by default.
-2. **Connect the UI to the existing Freefall Windows client/session.** Surface
-   state updates from the same validated client path rather than implementing
-   another capture/input stack.
+2. **Connect UI status to the VS Code Copilot/MCP flow.** Add a narrowly scoped
+   local IPC/status bridge and surface state from the validated Freefall path;
+   do not launch a separate planner or duplicate capture/input.
 3. **Add voice locally first.** Implement push-to-talk and microphone
    permission/error states; select and test an on-device transcription option.
    Do not route the transcript to Freefall's planner when the intended
