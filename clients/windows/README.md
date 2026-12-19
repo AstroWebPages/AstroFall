@@ -78,6 +78,17 @@ ctrl shortcuts (`cmd` is the Windows key there), the safety gate confirms
 Shift+Delete and checks other combos for risk, and typed text goes through
 the Windows shell deny rules.
 
+## AstroFall companion prototype
+
+On Windows, run `cargo run --manifest-path clients/Cargo.toml -p
+freefall-windows --bin astrofall-companion` to open the native companion
+window. This first UI slice is deliberately not connected to a Freefall
+session: it does not capture the screen, listen to the microphone, or control
+input, and its Pause/Stop buttons are disabled. Its orange dot uses the shared
+AstroFall model's initial Idle color; it does not yet display live session
+state. A later increment will connect presentation updates to the existing
+validated session and consent path before enabling controls.
+
 Coordinates: the client is per-monitor DPI aware (v2), so global points are
 physical pixels and every display reports scale 1. Full-screen capture uses
 the primary monitor (display 1). At startup, `--private APP` picks the monitor

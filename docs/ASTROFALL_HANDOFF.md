@@ -48,6 +48,12 @@ VS Code as the reasoning agent rather than Freefall's separate planner.
 4. Added focused Rust tests and a crate README documenting the adapted
    behavior. The macOS implementation remains untouched.
 5. Added `.gitignore` entries for Cargo output and the local reference clone.
+6. Published the core and handoff as commit `64e9de7` on `origin/main`.
+7. Started the native companion UI as a separate Windows binary. It is an
+   intentionally disconnected prototype: no screen/mic capture or input;
+   Pause and Stop remain disabled until a consented session bridge exists.
+   The binary compiles on Windows; it uses only the Idle color and has no live
+   event connection yet.
 
 ### Verification already run
 
@@ -56,8 +62,14 @@ VS Code as the reasoning agent rather than Freefall's separate planner.
 - `cargo test --manifest-path clients/Cargo.toml --workspace --locked` — passed.
 - The new crate currently has 6 unit tests; the workspace suite also exercises
   the existing Freefall Windows client, protocol, and safety code.
-- The full workspace run passed after the latest protocol-event adapter
-  change; one pre-existing timing test is ignored by design.
+- The full workspace run passed after the protocol-event adapter change and
+  before adding the companion binary; one pre-existing timing test is ignored
+  by design.
+- `cargo check --manifest-path clients/Cargo.toml -p freefall-windows --bin astrofall-companion --locked` — passed.
+- `cargo build --manifest-path clients/Cargo.toml -p freefall-windows --bin astrofall-companion --locked` — passed and produced `clients/target/debug/astrofall-companion.exe`.
+- `cargo clippy --manifest-path clients/Cargo.toml -p freefall-windows --bin astrofall-companion -- -D warnings` — passed.
+- `cargo test --manifest-path clients/Cargo.toml -p freefall-windows --lib --locked` — 86 passed.
+- The prototype has not yet been visually checked; its controls are disabled and it does not connect to Freefall.
 - Cargo reports an existing `unused workspace dependency freefall-gate`
   warning; this was not changed as unrelated.
 
@@ -83,10 +95,9 @@ VS Code as the reasoning agent rather than Freefall's separate planner.
 
 ## Next implementation steps
 
-1. **Build a minimal native Windows companion in Rust.** Reuse the existing
-   `windows` crate version and workspace patterns. Start with a visible orange
-   indicator, status label, pause/stop, accessibility, and explicit consent;
-   verify click-through/topmost behavior before following the pointer.
+1. **Visually verify the Windows companion binary.** Check the native controls
+   and accessibility names; decide on a safe overlay interaction model
+   without enabling click-through or topmost behavior by default.
 2. **Connect the UI to the existing Freefall Windows client/session.** Surface
    state updates from the same validated client path rather than implementing
    another capture/input stack.

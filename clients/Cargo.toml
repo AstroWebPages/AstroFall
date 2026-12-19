@@ -18,6 +18,7 @@ publish = false
 [workspace.dependencies]
 freefall-client-core = { path = "core" }
 freefall-protocol = { path = "protocol" }
+astrofall-core = { path = "astrofall-core" }
 freefall-gate = { path = "brain/gate" }
 freefall-pycompat = { path = "brain/pycompat" }
 freefall-lines = { path = "brain/lines" }
