@@ -86,10 +86,16 @@ window. This first UI slice is deliberately not connected to a Freefall
 session: it does not capture the screen, listen to the microphone, or control
 input, and its Pause/Stop buttons are disabled. Its orange dot uses the shared
 AstroFall model's initial Idle color; it does not yet display live session
-state. The window says the Freefall/MCP integration is still in development;
-this is expected, not a connection error. A later increment will connect
-presentation updates to the existing validated session and consent path before
-enabling controls.
+state. The current workspace version of the Windows stdio MCP server publishes
+a read-only, token-authenticated status endpoint on loopback; the UI polls it
+and shows whether that MCP process is available. An older MSI-installed MCP
+server does not publish this endpoint, so it will remain undetected until VS
+Code launches the server from this updated workspace. The user's Freefall MCP
+launcher is now pointed at the workspace virtual environment; restart the
+Freefall MCP server in VS Code to pick up the change. The status bridge never
+captures the screen or exposes task text, and it cannot control the computer.
+Later increments can add task-state presentation and connect actions only
+through Freefall's existing validated session and consent path.
 
 Coordinates: the client is per-monitor DPI aware (v2), so global points are
 physical pixels and every display reports scale 1. Full-screen capture uses

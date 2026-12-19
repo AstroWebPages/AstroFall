@@ -548,6 +548,7 @@ version = "0.3.0"
 dependencies = [
  "astrofall-core",
  "freefall-client-core",
+ "serde_json",
  "windows",
 ]
 

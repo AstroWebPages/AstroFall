@@ -3,6 +3,7 @@
 import asyncio
 import hmac
 import json
+import logging
 import os
 import sys
 from contextlib import asynccontextmanager
@@ -17,6 +18,7 @@ from pydantic import BaseModel, Field
 
 from ..config import load_config
 from ..server import Session, socket_path
+from .companion_status import CompanionStatusServer
 
 Mode = Literal["dry-run", "background", "drive", "guide"]
 
@@ -116,10 +118,20 @@ def build(bridge=None, host="127.0.0.1", port=8766, *, http=False):
 
     @asynccontextmanager
     async def lifespan(server):
+        status_server = None
+        if sys.platform == "win32":
+            try:
+                status_server = await CompanionStatusServer().start()
+            except OSError as exc:
+                logging.getLogger(__name__).warning("AstroFall companion status is unavailable: %s", exc)
         try:
             yield {}
         finally:
-            await bridge.close()
+            try:
+                if status_server is not None:
+                    await status_server.close()
+            finally:
+                await bridge.close()
 
     # Resolve the SDK lifespan forward reference before settings validation.
     Settings.model_rebuild()
